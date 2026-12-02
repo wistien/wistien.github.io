@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import schema from '../data/how-to-book-schema.json';
+
+// sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
+export const lastmod = '2026-12-02';
+
+// 文案來源：夢唯平常發給客人的「後續流程&需要資料」訊息、首頁既有 FAQ；夢唯 2026-12-02 確認：
+// 可以寫資料用途；不寫訂金金額；不寫合約簽哪裡（簽約前夢唯會另外傳說明）
+const title = "跟團報名流程與要準備的資料｜阿中與小夢的旅遊官方";
+const description = "跟團報名要準備姓名電話、護照照片頁、特殊餐食和分房名單。收取訂金後約 2-3 個工作天提供合約，尾款在行前 1-2 週或通知開票時收，行前 7-10 天收到說明會與完整行程資料。";
+const ogTitle = "跟團報名流程與要準備的資料｜阿中與小夢的旅遊官方";
+const ogDescription = "報名要準備哪四樣資料？訂金、合約、尾款、行前說明會大概是什麼時候？一頁看完。";
+---
+<Base title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} path="/how-to-book/" schema={schema}>
+
+<!-- PAGE HEADER -->
+<section class="page-hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="section-inner">
+    <div class="crumbs" role="navigation" aria-label="目前位置">
+      <a href="/">首頁</a><span aria-hidden="true">›</span><span aria-current="page">報名流程與資料</span>
+    </div>
+    <p class="hero-label">How To Book</p>
+    <h1 class="hero-title"><span class="nb">跟團報名流程</span><span class="nb">與<em>要準備的資料</em></span></h1>
+    <p class="hero-desc">報名要準備四樣：姓名電話、護照照片頁、特殊餐食、分房名單。<br>收取訂金後約 2-3 個工作天提供合約，<br>尾款、說明會的時間也幫您整理在這一頁。</p>
+    <div class="hero-actions">
+      <a href="#book-docs" class="btn-primary">看要準備什麼 ↓</a>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 加 LINE 開始報名</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT TO PREPARE -->
+<section id="book-docs" class="sec-plain">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">備</span><span class="stamp-sub">PREPARE</span></div>
+    <div class="reveal">
+      <p class="section-label">Prepare</p>
+      <h2 class="section-title">要準備的資料</h2>
+      <p class="section-subtitle">確定報名後，把這四樣用 LINE 傳給我們就可以。</p>
+    </div>
+    <div class="insurance-grid">
+      <div class="insurance-info reveal">
+        <h3 class="info-title">👤 基本資料</h3>
+        <ul class="info-list">
+          <li><span><strong>姓名與電話</strong>：每一位參加的人都要。</span></li>
+          <li><span><strong>護照照片頁</strong>：拍清楚、不要反光。</span></li>
+          <li><span><strong>資料用途</strong>：您提供的資料只用在報名、訂位與開票。</span></li>
+        </ul>
+      </div>
+      <div class="insurance-info reveal d1">
+        <h3 class="info-title">🍽️ 餐食與分房</h3>
+        <ul class="info-list">
+          <li><span><strong>特殊餐食</strong>：例如吃素、不吃牛；沒有的話也說一聲。</span></li>
+          <li><span><strong>分房名單</strong>：誰跟誰同一間房；一個人報名請先告訴我們。</span></li>
+          <li><span><strong>能否安排</strong>：我們會協助備註，實際仍依飯店、航空公司的供應狀況為準。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="book-steps" class="sec-tint">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">程</span><span class="stamp-sub">STEPS</span></div>
+    <div class="reveal">
+      <p class="section-label">Step By Step</p>
+      <h2 class="section-title">從報名到出發</h2>
+      <p class="section-subtitle">每一步什麼時候、要做什麼，先看過一次就不會漏。</p>
+    </div>
+    <div class="process-layout">
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <div>
+            <h3 class="step-title">確認行程與名額</h3>
+            <p class="step-desc">把行程網址、名稱或截圖傳給我們，或直接告訴我們需求；我們會回覆優惠價、剩餘名額與出發日期。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <div>
+            <h3 class="step-title">付訂金、提供資料</h3>
+            <p class="step-desc">訂金匯到金鶴旅行社的公司帳戶，金額與期限依各團規定，報名時會告訴您；也請把上面四樣資料傳給我們。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <div>
+            <h3 class="step-title">收到合約</h3>
+            <p class="step-desc">收取訂金後，通常 2-3 個工作天左右提供電子檔；需要紙本也可以寄給您，再告訴我們收件資訊。簽約前，我們會把簽署說明傳給您。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">04</span>
+          <div>
+            <h3 class="step-title">付尾款</h3>
+            <p class="step-desc">行前 1-2 週，或通知開票時與您收款，時間到了我們會提醒您。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">05</span>
+          <div>
+            <h3 class="step-title">行前說明會與完整行程資料</h3>
+            <p class="step-desc">通常在行前 7-10 天發下來，旅行社提供後會立刻轉發給您，也會同步提醒集合資訊。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">06</span>
+          <div>
+            <h3 class="step-title">安心出發</h3>
+            <p class="step-desc">有任何相關問題，或需要旅遊諮詢，都歡迎隨時在 LINE 找我們。</p>
+          </div>
+        </div>
+      </div>
+      <div class="process-box reveal d1">
+        <h3 class="process-box-title">🏷️ 時間一覽</h3>
+        <p class="process-box-sub">實際時間依各團與旅行社通知為準</p>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">合約：收取訂金後約 2-3 個工作天</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">尾款：行前 1-2 週或通知開票時</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">說明會＆完整行程資料：行前 7-10 天</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="book-faq" class="sec-plain">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">問</span><span class="stamp-sub">FAQ</span></div>
+    <div class="reveal">
+      <p class="section-label">Frequently Asked</p>
+      <h2 class="section-title">常見問題</h2>
+      <p class="section-subtitle">準備報名時最常遇到的幾件事。</p>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary><span class="faq-q">合約一定要紙本嗎？</span></summary>
+        <p class="faq-a">不用，通常會提供電子檔；需要紙本也可以寄給您，再告訴我們收件資訊就好。</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">護照快過期，可以先報名嗎？</span></summary>
+        <p class="faq-a">可以先報名，開票前換好新護照即可。報名時我們也會一起確認目的地需不需要簽證或電子入境許可，並提醒您護照效期。</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">一個人也可以報名跟團嗎？</span></summary>
+        <p class="faq-a">可以！部分旅行社團體行程可接受安排同性旅客配房，也有些行程需補單人房差；不同旅行社及行程規定不同，我們可以在報名前協助確認。</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">報名後可以取消或更改日期嗎？</span></summary>
+        <p class="faq-a">可以提出申請，但能否更改及需支付的費用，會依行程進度、機票開票狀況及旅遊契約規定辦理；如有取消或變更需求，建議盡早聯繫，我們會協助向承辦旅行社確認。</p>
+      </details>
+    </div>
+    <div class="mini-cta reveal">
+      <p>看好哪一團了嗎？把行程傳給我們，先幫您確認名額與優惠價，再開始準備資料。</p>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 加 LINE 開始報名</a>
+    </div>
+  </div>
+</section>
+</Base>

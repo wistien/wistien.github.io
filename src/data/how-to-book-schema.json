@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://wistien.com/how-to-book/#webpage",
+      "url": "https://wistien.com/how-to-book/",
+      "name": "跟團報名流程與要準備的資料",
+      "description": "跟團報名要準備姓名電話、護照照片頁、特殊餐食和分房名單。收取訂金後約 2-3 個工作天提供合約，尾款在行前 1-2 週或通知開票時收，行前 7-10 天收到說明會與完整行程資料。",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": { "@id": "https://wistien.com/#website" },
+      "about": { "@id": "https://wistien.com/#org" },
+      "publisher": { "@id": "https://wistien.com/#org" },
+      "breadcrumb": { "@id": "https://wistien.com/how-to-book/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://wistien.com/how-to-book/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://wistien.com/" },
+        { "@type": "ListItem", "position": 2, "name": "報名流程與資料", "item": "https://wistien.com/how-to-book/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "合約一定要紙本嗎？", "acceptedAnswer": { "@type": "Answer", "text": "不用，通常會提供電子檔；需要紙本也可以寄給您，再告訴我們收件資訊就好。" } },
+        { "@type": "Question", "name": "護照快過期，可以先報名嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以先報名，開票前換好新護照即可。報名時我們也會一起確認目的地需不需要簽證或電子入境許可，並提醒您護照效期。" } },
+        { "@type": "Question", "name": "一個人也可以報名跟團嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以！部分旅行社團體行程可接受安排同性旅客配房，也有些行程需補單人房差；不同旅行社及行程規定不同，我們可以在報名前協助確認。" } },
+        { "@type": "Question", "name": "報名後可以取消或更改日期嗎？", "acceptedAnswer": { "@type": "Answer", "text": "可以提出申請，但能否更改及需支付的費用，會依行程進度、機票開票狀況及旅遊契約規定辦理；如有取消或變更需求，建議盡早聯繫，我們會協助向承辦旅行社確認。" } }
+      ]
+    }
+  ]
+}
