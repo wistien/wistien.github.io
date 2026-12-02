@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import schema from '../data/why-us-schema.json';
 
 // sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
-export const lastmod = '2026-12-01';
+export const lastmod = '2026-12-02';
 
 // 文案來源：首頁與合作旅行社頁既有 FAQ、[[2026-11-16 資料-LINE客人提問地圖]]；夢唯 2026-12-01 確認：
 // 不解釋優惠原因、不寫刷卡與匯款差多少、不列例外；匯款戶名是金鶴；優惠採有條件說法（健檢 A5）
@@ -55,6 +55,7 @@ const ogDescription = "同一個團、同一份旅遊契約，多數合作旅行
         <ul class="info-list">
           <li><span><strong>優惠價</strong>：多數合作旅行社都可以提供優惠，實際依國家、團型與出發日不同，把行程傳給我們就能查。</span></li>
           <li><span><strong>不用一家一家問</strong>：雄獅、可樂、東南等 40+ 家旅行社的團都能報，名額和出發日期我們幫您確認。</span></li>
+          <li><span><strong>幫您找團</strong>：還沒看好團也可以來訊，告訴我們出發日期區間、人數、目的地等需求，我們協尋並提供建議。</span></li>
           <li><span><strong>幫您比較</strong>：同一條路線還在猶豫時，挑 2–3 團一起比較航空、住宿、自費與購物站的差別。</span></li>
           <li><span><strong>報名後有人提醒</strong>：合約、尾款、行前說明會和集合資訊，我們都會同步提醒您。</span></li>
           <li><span><strong>有問題直接問</strong>：出發前後有任何問題，LINE 找我們就可以。</span></li>
@@ -71,21 +72,22 @@ const ogDescription = "同一個團、同一份旅遊契約，多數合作旅行
     <div class="reveal">
       <p class="section-label">How It Works</p>
       <h2 class="section-title">怎麼開始</h2>
-      <p class="section-subtitle">看到喜歡的團，把行程丟給我們就可以了。</p>
+      <p class="section-subtitle">看到喜歡的團直接傳給我們；還沒有想法，就告訴我們需求。</p>
     </div>
-    <div class="process-steps reveal">
+    <div class="process-layout">
+      <div class="process-steps reveal">
       <div class="process-step">
         <span class="step-num">01</span>
         <div>
-          <h3 class="step-title">到旅行社官網挑行程</h3>
-          <p class="step-desc">在任何一家旅行社的官網找到有興趣的團。不知道從哪裡逛起，可以看<a class="text-link" href="/agencies/">我們可以幫您報名的旅行社</a>。</p>
+          <h3 class="step-title">挑好行程，或告訴我們需求</h3>
+          <p class="step-desc">可以自己到旅行社官網挑，從<a class="text-link" href="/agencies/">我們可以幫您報名的旅行社</a>逛起；也可以直接來訊，請我們協尋。</p>
         </div>
       </div>
       <div class="process-step">
         <span class="step-num">02</span>
         <div>
-          <h3 class="step-title">把行程傳給我們</h3>
-          <p class="step-desc">將行程網址、行程名稱或截圖傳到 LINE，我們會回覆優惠價、剩餘名額與出發日期。</p>
+          <h3 class="step-title">傳到 LINE 給我們</h3>
+          <p class="step-desc">有看好的團，傳行程網址、名稱或截圖，我們會回覆優惠價、剩餘名額與出發日期；請我們協尋的，會依您的需求提供行程建議。</p>
         </div>
       </div>
       <div class="process-step">
@@ -94,6 +96,20 @@ const ogDescription = "同一個團、同一份旅遊契約，多數合作旅行
           <h3 class="step-title">確定後付訂、收合約</h3>
           <p class="step-desc">訂金匯到金鶴旅行社的公司帳戶，承辦旅行社提供正式旅遊契約；之後的尾款、說明會與集合資訊，我們會一路提醒您。</p>
         </div>
+      </div>
+      </div>
+      <div class="process-box reveal d1">
+        <h3 class="process-box-title">🧭 還沒看好團也可以</h3>
+        <p class="process-box-sub">告訴我們這些，幫您協尋並提供建議</p>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">目的地</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">出發日期區間</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">出發地</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">旅行天數</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">報名人數</span></div>
       </div>
     </div>
   </div>
@@ -125,9 +141,13 @@ const ogDescription = "同一個團、同一份旅遊契約，多數合作旅行
         <summary><span class="faq-q">我已經在旅行社網站看到行程，可以直接傳給你們嗎？</span></summary>
         <p class="faq-a">可以！直接將行程網址、行程名稱或截圖傳給我們，我們會協助確認出發日期、剩餘名額、優惠價格及報名細節。</p>
       </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">還不知道要去哪裡，也可以詢問嗎？</span></summary>
+        <p class="faq-a">可以！告訴我們出發日期區間、人數、目的地等需求，我們會協尋適合的團體行程，並提供建議給您參考。</p>
+      </details>
     </div>
     <div class="mini-cta reveal">
-      <p>看好哪一團了嗎？把行程網址、名稱或截圖傳給我們，幫您確認名額與優惠價。</p>
+      <p>看好哪一團了嗎？把行程網址、名稱或截圖傳給我們，幫您確認名額與優惠價；還沒有想法，也歡迎告訴我們需求。</p>
       <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 傳行程問優惠價</a>
     </div>
   </div>
