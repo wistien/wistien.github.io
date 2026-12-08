@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import schema from '../data/privacy-schema.json';
+
+// sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
+export const lastmod = '2026-12-09';
+
+// 2026-12-09 新增（健檢 A7：用了 GA4 和聯盟連結，卻沒有隱私權政策）。
+// 依據：GA4 事件（site.js：line_click、platform_click、agency_click、copy_promo_code、font_size_change）、
+// 合作平台區的揭露文字、報名流程頁「資料只用在報名、訂位與開票」。改這頁前先跟夢唯確認。
+const title = "隱私權政策｜阿中與小夢的旅遊官方";
+const description = "阿中與小夢的旅遊官方網站怎麼使用 Cookie 與 Google Analytics 流量統計、合作平台連結，以及您透過 LINE 報名時提供的資料。";
+const ogTitle = "隱私權政策｜阿中與小夢的旅遊官方";
+const ogDescription = "網站的流量統計、合作平台連結，以及報名資料怎麼使用，一頁說清楚。";
+---
+<Base title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} path="/privacy/" schema={schema}>
+
+<!-- PAGE HEADER -->
+<section class="page-hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="section-inner">
+    <div class="crumbs" role="navigation" aria-label="目前位置">
+      <a href="/">首頁</a><span aria-hidden="true">›</span><span aria-current="page">隱私權政策</span>
+    </div>
+    <p class="hero-label">Privacy</p>
+    <h1 class="hero-title">隱私權政策</h1>
+    <p class="hero-desc">這個網站怎麼使用流量統計和 Cookie，<br>以及您透過 LINE 報名時提供的資料會用在哪裡。</p>
+  </div>
+</section>
+
+<!-- POLICY -->
+<section id="policy" class="sec-plain">
+  <div class="section-inner policy">
+    <h2>網站本身不收個人資料</h2>
+    <p>本網站不需要註冊，也沒有填寫表單。我們不會透過網站取得您的姓名、電話或其他能辨識您身分的資料。</p>
+
+    <h2>流量統計（Google Analytics）</h2>
+    <p>我們用 Google Analytics 4 了解網站的使用情形，例如：</p>
+    <ul>
+      <li>看了哪些頁面、用什麼裝置、大概在哪個地區、從哪裡連過來；</li>
+      <li>點了哪個按鈕，例如加 LINE、合作平台或旅行社連結、複製優惠碼、切換字體大小。</li>
+    </ul>
+    <p>這些是統計資料，只用來改善網站內容。Google 會用 Cookie 收集這些資訊，處理方式依 <a class="text-link" href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener">Google 隱私權政策</a>。不想被統計的話，可以在瀏覽器封鎖 Cookie，或安裝 <a class="text-link" href="https://tools.google.com/dlpage/gaoptout?hl=zh-TW" target="_blank" rel="noopener">Google Analytics 停用外掛程式</a>。</p>
+
+    <h2>字體大小設定</h2>
+    <p>畫面上的字體大小按鈕，會把您的選擇存在自己的瀏覽器裡，下次打開時沿用，不會傳給我們。</p>
+
+    <h2>合作平台連結</h2>
+    <p>首頁「合作平台」的連結（例如 Klook、KKday）是聯盟連結。點進去之後，對方網站可能用 Cookie 記錄這次是從本網站連過去的。透過這些連結訂購，您的價格不變，我們可能獲得平台少量回饋。對方網站怎麼處理您的資料，依各平台自己的隱私權政策。</p>
+
+    <h2>透過 LINE 聯繫與報名</h2>
+    <p>「加 LINE 諮詢」會連到我們的 LINE 官方帳號，對話內容依 LINE 的隱私權政策處理。</p>
+    <p>報名時您提供的姓名、電話、護照照片頁、特殊餐食與分房名單，只用在報名、訂位與開票，會提供給金鶴旅行社和您報名的承辦旅行社辦理。我們不會把您的資料賣給別人，也不會提供給其他人做行銷。</p>
+
+    <h2>查詢、更正或刪除您的資料</h2>
+    <p>依個人資料保護法，您可以要求查詢、閱覽、複製、補充、更正、停止使用或刪除您的個人資料，透過 LINE 告訴我們就可以。已經交給旅行社辦理的資料，我們會協助您向該旅行社提出。</p>
+
+    <h2>政策更新</h2>
+    <p>內容有修改時會更新這一頁。最後更新：2026 年 12 月 9 日。</p>
+
+    <div class="mini-cta">
+      <p>對這份說明有疑問，或想查詢自己的資料，歡迎直接來訊。</p>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 加 LINE 詢問</a>
+    </div>
+  </div>
+</section>
+</Base>

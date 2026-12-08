@@ -180,7 +180,9 @@
       requestAnimationFrame(tick);
     });
   }, { threshold: 0.5 });
-  document.querySelectorAll('.stat-num').forEach(el => statObserver.observe(el));
+  // 原始碼直接寫真實數字（1100+ 等），搜尋引擎與不跑 JS 的讀者看得到；這裡先歸零再跑動畫。
+  // 統計區在動畫淡入前是透明的（.hero-stats 延遲 1 秒），所以歸零的瞬間看不到
+  document.querySelectorAll('.stat-num').forEach(el => { el.textContent = '0'; statObserver.observe(el); });
 
   // Scrollspy：只對頁內錨點（# 開頭）的連結作用；子頁的連結是 /#…，不會被改到
   const spyLinks = document.querySelectorAll('#navLinks a:not(.nav-cta)');
