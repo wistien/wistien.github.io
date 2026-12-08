@@ -22,10 +22,10 @@ const current = (p) => (path === p ? 'page' : undefined);
 <nav id="navbar">
   <a href={isHome ? '#hero' : '/'} class="nav-logo">
     <picture><source type="image/webp" srcset="/images/opt/logo-176.webp"><img src="/images/logo.png" alt="阿中與小夢的旅遊官方 Logo" width="44" height="44" decoding="async"></picture>
-    <div class="nav-logo-text">
-      阿中與小夢的旅遊官方
-      <span>From Dream to Departure</span>
-    </div>
+    {/* 首頁用 h1：品牌名就是首頁的主標題（健檢 B7，2026-12-09）；樣式只看 class，外觀和 div 一樣 */}
+    {isHome
+      ? <h1 class="nav-logo-text">阿中與小夢的旅遊官方<span>From Dream to Departure</span></h1>
+      : <div class="nav-logo-text">阿中與小夢的旅遊官方<span>From Dream to Departure</span></div>}
   </a>
   <ul class="nav-links" id="navLinks">
     <li><a href={home + '#services'}>服務項目</a></li>
