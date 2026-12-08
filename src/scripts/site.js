@@ -100,10 +100,9 @@
     img.addEventListener('error', done);
   }
   slides.forEach((_, i) => {
-    const d = document.createElement('button');
+    // 圓點只是位置指示，不是按鈕：太小又太密，手指不好點；換照片用左右箭頭或滑動
+    const d = document.createElement('span');
     d.className = 'car-dot' + (i === 0 ? ' active' : '');
-    d.setAttribute('aria-label', '第 ' + (i + 1) + ' 張');
-    d.addEventListener('click', () => { paused = false; goSlide(i); });
     dotsWrap.appendChild(d);
   });
   const dots = dotsWrap ? dotsWrap.querySelectorAll('.car-dot') : [];
