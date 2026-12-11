@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import schema from '../data/solo-schema.json';
+
+// sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
+export const lastmod = '2026-12-11';
+
+// 文案來源：LINE 提問地圖（一個人要加多少、能不能配室友 85 次；房間怎麼分、三人房 28 次）、首頁既有 FAQ；
+// 夢唯 2026-12-11 確認：
+//   - 配室友＝同團、同樣一個人報名、同性別的旅客；配到不用補房差
+//   - 有沒有配到通常要結團才知道，結團時間看狀況，收尾款前會知道
+//   - 現在很多旅行社不幫忙配房、直接收單人房差，短線尤其常見 → 一律寫「以各家旅行社規定為準」
+//   - 三人房、加床可以安排；房差不寫金額
+const title = "一個人跟團：配房與單人房差怎麼算｜阿中與小夢的旅遊官方";
+const description = "一個人報名跟團，旅行社會不會幫忙配室友？單人房差什麼時候收？現在不少旅行社不再幫忙配房，短線尤其常見，實際以各家旅行社規定為準。報名前把行程傳給我們，先幫您確認房差。";
+const ogTitle = "一個人跟團：配房與單人房差怎麼算｜阿中與小夢的旅遊官方";
+const ogDescription = "會不會幫忙配室友？配不到要加多少？什麼時候知道？一個人報名前先看這一頁。";
+---
+<Base title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} path="/solo/" schema={schema}>
+
+<!-- PAGE HEADER -->
+<section class="page-hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="section-inner">
+    <div class="crumbs" role="navigation" aria-label="目前位置">
+      <a href="/">首頁</a><span aria-hidden="true">›</span><span aria-current="page">一個人報名與分房</span>
+    </div>
+    <p class="hero-label">Travelling Solo</p>
+    <h1 class="hero-title"><span class="nb">一個人也能跟團：</span><span class="nb"><em>配房與單人房差</em></span></h1>
+    <p class="hero-desc">一個人報名，最常卡在房間：會不會幫忙配室友、要加多少房差。<br>現在不少旅行社已經不幫忙配房，短線尤其常見，<br>實際以各家旅行社規定為準，報名前先問清楚最安心。</p>
+    <div class="hero-actions">
+      <a href="#solo-cases" class="btn-primary">看三種情況 ↓</a>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 加 LINE 問房差</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="solo-cases" class="sec-plain">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">房</span><span class="stamp-sub">ROOM</span></div>
+    <div class="reveal">
+      <p class="section-label">Three Cases</p>
+      <h2 class="section-title">一個人報名的三種情況</h2>
+      <p class="section-subtitle">同一團會是哪一種，依各家旅行社規定，報名前我們會先幫您確認。</p>
+    </div>
+    <div class="process-layout">
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <div>
+            <h3 class="step-title">旅行社幫您配室友</h3>
+            <p class="step-desc">把同團、同樣一個人報名、同性別的旅客配在同一間房。配到了，就不用補單人房差。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <div>
+            <h3 class="step-title">配不到，補單人房差</h3>
+            <p class="step-desc">有沒有配到，通常要等結團才知道；結團時間看收客狀況，最晚在收尾款前會知道。沒配到，就要補單人房差。</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <div>
+            <h3 class="step-title">不幫忙配，直接收單人房差</h3>
+            <p class="step-desc">現在不少旅行社已經不幫忙配房，一個人報名就直接收單人房差，短線尤其常見。</p>
+          </div>
+        </div>
+      </div>
+      <div class="process-box reveal d1">
+        <h3 class="process-box-title">🏷️ 什麼時候知道？</h3>
+        <p class="process-box-sub">實際時間依各團與旅行社通知為準</p>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">報名前：先確認這團會不會幫忙配房</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">結團：看收客狀況，才知道有沒有配到</span></div>
+        <div class="flow-connector"></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">收尾款前：確定要不要補單人房差</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM DETAILS -->
+<section id="solo-room" class="sec-tint">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">差</span><span class="stamp-sub">PRICE</span></div>
+    <div class="reveal">
+      <p class="section-label">Room &amp; Price</p>
+      <h2 class="section-title">房差與房型</h2>
+      <p class="section-subtitle">一個人或三個人一起報名，最常問的幾件事。</p>
+    </div>
+    <div class="insurance-grid">
+      <div class="insurance-info reveal">
+        <h3 class="info-title">💰 單人房差</h3>
+        <ul class="info-list">
+          <li><span><strong>要加多少</strong>：依團、季節和飯店不同，報價時會一起告訴您。</span></li>
+          <li><span><strong>想自己住一間</strong>：付單人房差就可以，不用等配房。</span></li>
+          <li><span><strong>建議</strong>：付訂前先確認能接受房差，再決定報名。</span></li>
+        </ul>
+      </div>
+      <div class="insurance-info reveal d1">
+        <h3 class="info-title">🛏️ 三人房與床型</h3>
+        <ul class="info-list">
+          <li><span><strong>三人房、加床</strong>：可以安排，報名時告訴我們。</span></li>
+          <li><span><strong>雙床或大床</strong>：可以備註需求，實際依飯店房型為準。</span></li>
+          <li><span><strong>分房名單</strong>：誰跟誰同一間，報名時一起提供。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="solo-faq" class="sec-plain">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">問</span><span class="stamp-sub">FAQ</span></div>
+    <div class="reveal">
+      <p class="section-label">Frequently Asked</p>
+      <h2 class="section-title">常見問題</h2>
+      <p class="section-subtitle">一個人報名前，客人最常問的幾件事。</p>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary><span class="faq-q">一個人報名，一定要加錢嗎？</span></summary>
+        <p class="faq-a">不一定。有的旅行社會幫忙配同性別室友，配到就不用補房差；但現在不少旅行社已經不幫忙配房，一個人報名就直接收單人房差，短線尤其常見。實際以各家旅行社規定為準，報名前我們會先幫您確認。</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">什麼時候會知道有沒有配到室友？</span></summary>
+        <p class="faq-a">通常要等結團才知道，結團時間看收客狀況而定；最晚在收尾款前會知道，沒配到就要補單人房差。</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">單人房差大概多少？</span></summary>
+        <p class="faq-a">依團、季節和飯店不同，各家旅行社的規定也不一樣，報價時會一起告訴您。建議付訂前先確認能接受房差，再決定報名。</p>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">可以三人一間，或指定雙床、大床嗎？</span></summary>
+        <p class="faq-a">三人房、加床可以安排，報名時告訴我們就好；雙床或大床可以備註需求，實際依飯店房型為準。</p>
+      </details>
+    </div>
+    <div class="mini-cta reveal">
+      <p>一個人想報哪一團？把行程傳給我們，先幫您問清楚會不會配房、房差多少，再決定。</p>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 加 LINE 問房差</a>
+    </div>
+  </div>
+</section>
+</Base>
