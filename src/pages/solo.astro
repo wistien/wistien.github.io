@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import schema from '../data/solo-schema.json';
 
 // sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
-export const lastmod = '2026-12-11';
+export const lastmod = '2026-12-13';
 
 // 文案來源：LINE 提問地圖（一個人要加多少、能不能配室友 85 次；房間怎麼分、三人房 28 次）、首頁既有 FAQ；
 // 夢唯 2026-12-11 確認：
@@ -11,6 +11,7 @@ export const lastmod = '2026-12-11';
 //   - 有沒有配到通常要結團才知道，結團時間看狀況，收尾款前會知道
 //   - 現在很多旅行社不幫忙配房、直接收單人房差，短線尤其常見 → 一律寫「以各家旅行社規定為準」
 //   - 三人房、加床可以安排；房差不寫金額
+// 夢唯 2026-12-13 更正：現在都要求報名時先確認接受房差，之後沒配到不能取消（原本寫「建議付訂前先確認」是錯的）
 const title = "一個人跟團：配房與單人房差怎麼算｜阿中與小夢的旅遊官方";
 const description = "一個人報名跟團，旅行社會不會幫忙配室友？單人房差什麼時候收？現在不少旅行社不再幫忙配房，短線尤其常見，實際以各家旅行社規定為準。報名前把行程傳給我們，先幫您確認房差。";
 const ogTitle = "一個人跟團：配房與單人房差怎麼算｜阿中與小夢的旅遊官方";
@@ -58,7 +59,7 @@ const ogDescription = "會不會幫忙配室友？配不到要加多少？什麼
           <span class="step-num">02</span>
           <div>
             <h3 class="step-title">配不到，補單人房差</h3>
-            <p class="step-desc">有沒有配到，通常要等結團才知道；結團時間看收客狀況，最晚在收尾款前會知道。沒配到，就要補單人房差。</p>
+            <p class="step-desc">有沒有配到，通常要等結團才知道；結團時間看收客狀況，最晚在收尾款前會知道。沒配到，就要補單人房差；報名時就要先確認接受，不能因為沒配到而取消。</p>
           </div>
         </div>
         <div class="process-step">
@@ -72,7 +73,7 @@ const ogDescription = "會不會幫忙配室友？配不到要加多少？什麼
       <div class="process-box reveal d1">
         <h3 class="process-box-title">🏷️ 什麼時候知道？</h3>
         <p class="process-box-sub">實際時間依各團與旅行社通知為準</p>
-        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">報名前：先確認這團會不會幫忙配房</span></div>
+        <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">報名時：確認會不會配房，並同意接受房差</span></div>
         <div class="flow-connector"></div>
         <div class="flow-row"><div class="flow-dot"></div><span class="flow-text">結團：看收客狀況，才知道有沒有配到</span></div>
         <div class="flow-connector"></div>
@@ -97,7 +98,7 @@ const ogDescription = "會不會幫忙配室友？配不到要加多少？什麼
         <ul class="info-list">
           <li><span><strong>要加多少</strong>：依團、季節和飯店不同，報價時會一起告訴您。</span></li>
           <li><span><strong>想自己住一間</strong>：付單人房差就可以，不用等配房。</span></li>
-          <li><span><strong>建議</strong>：付訂前先確認能接受房差，再決定報名。</span></li>
+          <li><span><strong>報名時要先確認</strong>：報名時就要先確認接受單人房差，之後沒配到室友，不能因此取消。</span></li>
         </ul>
       </div>
       <div class="insurance-info reveal d1">
@@ -132,7 +133,7 @@ const ogDescription = "會不會幫忙配室友？配不到要加多少？什麼
       </details>
       <details class="faq-item">
         <summary><span class="faq-q">單人房差大概多少？</span></summary>
-        <p class="faq-a">依團、季節和飯店不同，各家旅行社的規定也不一樣，報價時會一起告訴您。建議付訂前先確認能接受房差，再決定報名。</p>
+        <p class="faq-a">依團、季節和飯店不同，各家旅行社的規定也不一樣，報價時會一起告訴您。報名時就要先確認接受單人房差，之後沒配到室友，不能因此取消。</p>
       </details>
       <details class="faq-item">
         <summary><span class="faq-q">可以三人一間，或指定雙床、大床嗎？</span></summary>
