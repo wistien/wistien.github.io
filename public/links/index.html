@@ -3,130 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>十然的連結</title>
-<meta name="description" content="然然的連結：DADO3C 手機・3C、小夢的旅遊官方 LINE、然然推薦選物、Threads、贊助然然一杯奶茶">
+<title>About me ◡̈｜x.wistien.x</title>
+<meta name="description" content="然然的連結：DADO3C 手機・3C、小夢的旅遊官方、然然推薦好物、Threads、贊助然然一杯奶茶">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wistien.com/links/">
-<meta property="og:title" content="十然｜然然的連結">
+<meta property="og:title" content="About me ◡̈｜x.wistien.x">
 <meta property="og:description" content="手機 3C、旅遊、好物選物，都從這裡找我">
 <meta property="og:image" content="https://wistien.com/links/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f1e7">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#121518);
---card:light-dark(#f2f4f6,#1c2125);
---card-h:light-dark(#e7ebee,#252b30);
---ink:light-dark(#14191d,#eef1f3);
---sub:light-dark(#5f6b73,#a3b0b8);
---line:light-dark(#cfd6db,#3a434a);
---tea:light-dark(#f5eadf,#2c231c);
---tea-ink:light-dark(#6e4a30,#e6c7aa)}
+:root{color-scheme:light;
+--bg:#f6f1e7;--card:#fffdf8;--line:#e8dcc8;--ink:#3b2b25;--muted:#8a735f;
+--maple:#b5382a;--maple-soft:#f6e4dc;
+--serif:"Noto Serif TC","Songti TC",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
 
-.hero{margin:0;height:clamp(320px,56vh,540px);background:#9aa7ad}
-.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
-.sheet{position:relative;margin-top:-28px;background:var(--bg);border-radius:28px 28px 0 0;padding:26px max(18px,env(safe-area-inset-left,0px)) 36px}
-.in{max-width:460px;margin:0 auto}
+/* 回紋邊 */
+.fret{height:12px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 11H16M13 11V1H2V8H10V4H6' fill='none' stroke='%23b5382a' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x left center;opacity:.75}
 
-h1{font-size:30px;line-height:1.1;margin:0;font-weight:700;letter-spacing:.02em}
-.handle{margin:4px 0 0;color:var(--sub);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px;padding:0;list-style:none}
-.tags li{background:var(--tea);color:var(--tea-ink);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:30px max(18px,env(safe-area-inset-left,0px)) 28px}
 
-.links{display:grid;gap:10px}
-.card{display:grid;grid-template-columns:44px minmax(0,1fr) 16px;align-items:center;gap:14px;min-height:68px;padding:12px 14px 12px 12px;border-radius:18px;background:var(--card);transition:background .15s,transform .15s}
+header{position:relative;text-align:center}
+.leaves{position:absolute;top:-14px;right:-6px;width:96px;height:80px;pointer-events:none}
+.leaves.l{right:auto;left:-10px;top:40px;width:56px;height:50px;transform:scaleX(-1)}
+.av{position:relative;width:108px;height:108px;margin:0 auto}
+.av img{width:108px;height:108px;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--maple),0 6px 16px rgba(120,60,40,.14)}
+.seal{position:absolute;right:-4px;bottom:2px;width:30px;height:30px;display:grid;place-items:center;background:var(--maple);color:#fff8f2;font:700 17px/1 var(--serif);border-radius:6px;transform:rotate(-8deg);box-shadow:inset 0 0 0 2px var(--maple),inset 0 0 0 3.2px #fff3ec}
+h1{font:600 30px/1.15 var(--serif);margin:16px 0 4px;letter-spacing:.02em}
+.id{margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 24px;padding:0;list-style:none}
+.tags li{background:var(--maple-soft);color:var(--maple);border-radius:99px;padding:3px 13px;font-size:14px;font-weight:600}
+
+.links{display:grid;gap:11px}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr) 16px;align-items:center;gap:14px;padding:10px 14px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 6px rgba(120,80,50,.06);transition:border-color .15s,transform .15s}
 .card:active{transform:scale(.985)}
-@media(hover:hover){.card:hover{background:var(--card-h)}}
-.card.tea{background:var(--tea)}
-.card.tea .s{color:var(--tea-ink)}
-a:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
-.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
-.ic svg{width:24px;height:24px}
-.ic.dk{background:#000;box-shadow:inset 0 0 0 1px light-dark(transparent,#454e55)}
-.t{display:block;font-size:16.5px;font-weight:600;line-height:1.3}
-.s{display:block;font-size:13.5px;color:var(--sub);line-height:1.4;margin-top:1px}
-.arr{width:16px;height:16px;color:var(--sub)}
+@media(hover:hover){.card:hover{border-color:#d9b9a8}}
+a:focus-visible{outline:2px solid var(--maple);outline-offset:2px}
+.th{width:52px;height:52px;border-radius:10px;object-fit:cover;display:block}
+.th.logo{background:#fff;border:1px solid var(--line)}
+.t{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.s{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+.arr{width:16px;height:16px;color:var(--maple);opacity:.7}
+.card.tea{background:#fbefe8;border-color:#efcdbf}
+.card.tea .s{color:#9a5a44}
 
-h2{font-size:14px;font-weight:600;color:var(--sub);margin:28px 0 10px}
+h2{display:flex;align-items:center;gap:9px;font:600 16px/1.3 var(--serif);margin:30px 0 11px}
+h2::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--maple)}
 .soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.soon a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:16px}
-.soon .ic{width:34px;height:34px;border-radius:10px;flex:none}
-.soon .ic svg{width:19px;height:19px}
+.soon a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed #d8c7ae;border-radius:14px;background:rgba(255,253,248,.55)}
+.mk{width:34px;height:34px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+.mk svg{width:18px;height:18px}
 .soon .t{font-size:15px}
 .soon .s{font-size:13px}
 
-footer{margin-top:32px;font-size:13px;color:var(--sub);text-align:center}
-
-@media(min-width:880px){
-  .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
-  .hero{position:sticky;top:0;height:100vh}
-  .sheet{margin:0;border-radius:0;display:flex;align-items:center;padding:56px 48px}
-  .in{width:100%}
-}
+footer{margin-top:30px;text-align:center;font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <figure class="hero"><img src="me.jpg" alt="然然在紐西蘭雪山湖邊比 YA" width="1200" height="904"></figure>
+<div class="fret" aria-hidden="true"></div>
 
-  <main class="sheet"><div class="in">
-    <header>
-      <h1>十然</h1>
-      <p class="handle">@x.wistien.x</p>
-      <ul class="tags"><li>手機 3C</li><li>旅遊</li><li>好物選物</li></ul>
-    </header>
+<main>
+  <header>
+    <svg class="leaves" viewBox="0 0 96 80" aria-hidden="true">
+      <defs><path id="leaf" d="M50 4l7 16 9-5-3 19 17-12 8 8-6 10 12 6-18 10 2 8-20-4-4 14h-2v22h-4V74h-2l-4-14-20 4 2-8L6 46l12-6-6-10 8-8 17 12-3-19 9 5z"/></defs>
+      <use href="#leaf" fill="#b5382a" transform="translate(40 0) scale(.5) rotate(18 50 50)"/>
+      <use href="#leaf" fill="#d4693f" transform="translate(12 30) scale(.34) rotate(-24 50 50)" opacity=".85"/>
+      <use href="#leaf" fill="#c98a3d" transform="translate(70 46) scale(.24) rotate(40 50 50)" opacity=".8"/>
+    </svg>
+    <svg class="leaves l" viewBox="0 0 96 80" aria-hidden="true">
+      <use href="#leaf" fill="#d4693f" transform="translate(30 6) scale(.42) rotate(-10 50 50)" opacity=".7"/>
+    </svg>
 
-    <nav class="links">
-      <a class="card" href="https://www.dado3c.com/?sl-ref=wistien">
-        <span class="ic" style="background:#2b2f8f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
-        <span><span class="t">然然 DADO3C</span><span class="s">手機・3C｜要下單私我～</span></span>
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="card" href="https://lin.ee/Nm7FLbS">
-        <span class="ic" style="background:#06c755"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/><path fill="#06c755" d="M6.4 13.4V8.9h1v3.6h1.9v.9zm3.6 0V8.9h1v4.5zm1.9 0V8.9h.9l2 2.8V8.9h1v4.5h-.9l-2-2.8v2.8zm4.6 0V8.9h2.9v.9h-1.9v.9h1.9v.9h-1.9v.9h1.9v.9z"/></svg></span>
-        <span><span class="t">小夢的旅遊官方</span><span class="s">加入官方 LINE｜行程諮詢、報名</span></span>
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="card" href="https://wistien-picks.pages.dev/">
-        <span class="ic" style="background:#e8456b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></span>
-        <span><span class="t">然然推薦選物</span><span class="s">可直接下單 ♥</span></span>
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="card" href="https://www.threads.net/@x.wistien.x?invite=0">
-        <span class="ic dk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M17.5 8.2C16.6 5.4 14.6 4 12 4 7.8 4 5.5 7.2 5.5 12s2.3 8 6.5 8c3.4 0 5.8-1.9 5.8-4.6 0-2.6-2.3-3.9-5.3-3.9-2.2 0-3.5 1-3.5 2.4 0 1.3 1.1 2.2 2.6 2.2 2.4 0 3.5-2 3.5-5.4"/></svg></span>
-        <span><span class="t">Threads</span><span class="s">然然無處安放的分享欲集散地</span></span>
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-      <a class="card tea" href="https://wistien.bobaboba.me">
-        <span class="ic" style="background:#8b5a3c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1.6 12.2a1.5 1.5 0 0 1-1.5 1.3H8.6a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M4.5 8h15M13 8l2.5-6"/><circle cx="9.5" cy="18" r=".6" fill="#fff"/><circle cx="12" cy="17" r=".6" fill="#fff"/><circle cx="14.5" cy="18.2" r=".6" fill="#fff"/></svg></span>
-        <span><span class="t">贊助然然一杯奶茶吧🧋</span><span class="s">幫然然點杯專屬的甜 ♥</span></span>
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
-    </nav>
+    <div class="av"><img src="me.jpg" alt="然然的大頭照" width="108" height="108"><span class="seal" aria-hidden="true">然</span></div>
+    <h1>About me ◡̈</h1>
+    <p class="id">@x.wistien.x</p>
+    <ul class="tags"><li>手機 3C</li><li>旅遊</li><li>好物選物</li></ul>
+  </header>
 
-    <h2>準備中，敬請期待</h2>
-    <div class="soon">
-      <a href="https://www.youtube.com/@x.wistien.x">
-        <span class="ic" style="background:#ff0033"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#ff0033"/></svg></span>
-        <span><span class="t">YouTube</span><span class="s">正在想主題</span></span>
-      </a>
-      <a href="https://www.tiktok.com/@x.wis.x?_t=8nbKSt4RDUH&amp;_r=1">
-        <span class="ic dk"><svg viewBox="0 0 24 24"><path fill="#fff" d="M14 3h3c.2 2 1.6 3.6 3.6 3.8v3c-1.4 0-2.6-.4-3.6-1v6.4A5.8 5.8 0 1 1 11 9.4v3.1a2.8 2.8 0 1 0 3 2.7z"/></svg></span>
-        <span><span class="t">TikTok</span><span class="s">以後會開始經營</span></span>
-      </a>
-    </div>
+  <nav class="links">
+    <a class="card" href="https://www.dado3c.com/?sl-ref=wistien">
+      <img class="th logo" src="dado3c.png" alt="DADO3C 標誌" width="52" height="52">
+      <span><span class="t">然然 DADO3C</span><span class="s">手機・3C｜要下單私我～</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="card" href="https://lin.ee/Nm7FLbS">
+      <img class="th" src="travel.jpg" alt="" width="52" height="52">
+      <span><span class="t">小夢的旅遊官方</span><span class="s">代理各大旅行社 團體旅遊報名優惠</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="card" href="https://wistien-picks.pages.dev/">
+      <img class="th" src="picks.jpg" alt="" width="52" height="52">
+      <span><span class="t">然然推薦好物</span><span class="s">可直接下單 ♥</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="card" href="https://www.threads.net/@x.wistien.x?invite=0">
+      <img class="th" src="threads.jpg" alt="" width="52" height="52">
+      <span><span class="t">Threads</span><span class="s">然然無處安放的分享欲集散地</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="card tea" href="https://wistien.bobaboba.me">
+      <img class="th" src="boba.jpg" alt="" width="52" height="52">
+      <span><span class="t">贊助然然一杯奶茶吧🧋</span><span class="s">幫然然點杯專屬的甜 ♥</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </nav>
 
-    <footer>© 2026 十然</footer>
-  </div></main>
-</div>
+  <h2>準備中，敬請期待</h2>
+  <div class="soon">
+    <a href="https://www.youtube.com/@x.wistien.x">
+      <span class="mk"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#fffdf8"/><path d="M10 9l5 3-5 3z" fill="#3b2b25"/></svg></span>
+      <span><span class="t">YouTube</span><span class="s">正在想主題</span></span>
+    </a>
+    <a href="https://www.tiktok.com/@x.wis.x?_t=8nbKSt4RDUH&amp;_r=1">
+      <span class="mk"><svg viewBox="0 0 24 24"><path fill="#fffdf8" d="M14 3h3c.2 2 1.6 3.6 3.6 3.8v3c-1.4 0-2.6-.4-3.6-1v6.4A5.8 5.8 0 1 1 11 9.4v3.1a2.8 2.8 0 1 0 3 2.7z"/></svg></span>
+      <span><span class="t">TikTok</span><span class="s">以後會開始經營</span></span>
+    </a>
+  </div>
+
+  <footer>© 2026 x.wistien.x</footer>
+</main>
+
+<div class="fret" aria-hidden="true"></div>
 </body>
 </html>
