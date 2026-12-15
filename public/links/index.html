@@ -34,7 +34,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opa
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 a{color:inherit;text-decoration:none}
 
-main{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:44px max(20px,env(safe-area-inset-left,0px)) 40px}
+main{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:44px max(20px,env(safe-area-inset-left,0px)) 96px}
+/* 楓葉飄落的畫布：蓋在最上層、點不到 */
+#leaves{position:fixed;left:0;top:0;z-index:5;pointer-events:none}
+/* 畫出來的 ◡̈，不靠字體 */
+.smile{display:inline-block;width:.74em;height:.74em;vertical-align:-.06em;margin-left:.16em}
 
 header{text-align:center}
 .av{position:relative;width:112px;height:112px;margin:0 auto}
@@ -72,6 +76,8 @@ h2::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .soon a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed rgba(176,138,78,.55);border-radius:12px;background:rgba(248,242,230,.6)}
 .mk{width:34px;height:34px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
 .mk svg{width:18px;height:18px}
+.mk.yt{background:#ff0033}
+.mk.yt svg{width:20px;height:20px}
 .soon .t{font-size:15px}
 .soon .s{font-size:13px}
 
@@ -85,7 +91,7 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
 <main>
   <header>
     <div class="av"><img src="me.jpg" alt="然然的大頭照" width="112" height="112"><span class="seal" aria-hidden="true">然</span></div>
-    <h1>About me ◡̈</h1>
+    <h1>About me<svg class="smile" viewBox="0 0 16 16" role="img" aria-label="◡̈"><circle cx="5" cy="4" r="1.35" fill="currentColor"/><circle cx="11" cy="4" r="1.35" fill="currentColor"/><path d="M2.6 8.2a5.4 5.4 0 0 0 10.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></h1>
     <p class="id">@x.wistien.x</p>
     <p class="tags">手機 3C<b>・</b>旅遊<b>・</b>好物選物</p>
   </header>
@@ -123,7 +129,7 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
   <h2>準備中，敬請期待</h2>
   <div class="soon">
     <a href="https://www.youtube.com/@x.wistien.x">
-      <span class="mk"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#f8f2e6"/><path d="M10 9l5 3-5 3z" fill="#211b14"/></svg></span>
+      <span class="mk yt"><svg viewBox="0 0 24 24"><path d="M9.5 7.5l7 4.5-7 4.5z" fill="#fff"/></svg></span>
       <span><span class="t">YouTube</span><span class="s">正在想主題</span></span>
     </a>
     <a href="https://www.tiktok.com/@x.wis.x?_t=8nbKSt4RDUH&amp;_r=1">
@@ -134,8 +140,124 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
 
   <footer>
     <div class="fseal" aria-hidden="true">然</div>
-    <p>謝謝你逛到這裡 ◡̈</p>
+    <p>謝謝你逛到這裡<svg class="smile" viewBox="0 0 16 16" role="img" aria-label="◡̈"><circle cx="5" cy="4" r="1.35" fill="currentColor"/><circle cx="11" cy="4" r="1.35" fill="currentColor"/><path d="M2.6 8.2a5.4 5.4 0 0 0 10.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></p>
   </footer>
 </main>
+
+<canvas id="leaves" aria-hidden="true"></canvas>
+<script>
+/* 楓葉從上方飄落，落到畫面底部後留下來，像積雪一樣慢慢堆高（最高約 52px） */
+{
+  const cv = document.getElementById('leaves');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cv && cv.getContext && !still) {
+    const ctx = cv.getContext('2d');
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    // 楓葉圖：借手機內建 🍁 的外形，重新上楓紅色（各家手機的 🍁 顏色不同，有的偏粉紅）
+    function sprite(c1, c2) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 80;
+      const g = c.getContext('2d');
+      g.font = '60px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('\u{1F341}', 40, 44);
+      g.globalCompositeOperation = 'source-in';
+      const gr = g.createLinearGradient(10, 10, 70, 70);
+      gr.addColorStop(0, c1);
+      gr.addColorStop(1, c2);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 80, 80);
+      return c;
+    }
+    const sprites = [['#c23b22', '#9e2a1a'], ['#d4502a', '#b5381f'], ['#e0702e', '#c4502a'], ['#d39a3a', '#b8742c']].map(p => sprite(p[0], p[1]));
+    // 手機沒有 🍁 字形時（會變成方框或空白）就不播動畫
+    const px0 = sprites[0].getContext('2d').getImageData(0, 0, 80, 80).data;
+    let on = 0;
+    for (let i = 3; i < px0.length; i += 4) if (px0[i] > 60) on++;
+    const okShape = on > 80 * 80 * 0.12 && on < 80 * 80 * 0.6;
+
+    const pile = document.createElement('canvas');   // 地上那層，落地的葉子畫在這裡
+    const px = pile.getContext('2d');
+    const COL = 5, CAP = 52, MAXFALL = 16, MAXKEEP = 600;
+    let W = 0, H = 0, cols = [], kept = [], falling = [], t = 0, prev = 0, nextSpawn = 0;
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    function drawLeaf(c, l, flip) {
+      c.save();
+      c.translate(l.x, l.y);
+      c.rotate(l.r);
+      c.scale(flip, 1);
+      c.globalAlpha = l.a;
+      c.drawImage(sprites[l.k], -l.s / 2, -l.s / 2, l.s, l.s);
+      c.restore();
+    }
+    function ground(x, s) {   // 這個位置的地面（葉堆）高度
+      const a = Math.max(0, Math.floor((x - s / 3) / COL)), b = Math.min(cols.length - 1, Math.ceil((x + s / 3) / COL));
+      let h = 0;
+      for (let i = a; i <= b; i++) h = Math.max(h, cols[i]);
+      return h;
+    }
+    function settle(l) {      // 葉子落地：畫進地上那層，並把那一帶墊高
+      l.y = H - l.b;
+      drawLeaf(px, l, l.f);
+      const reach = l.s * 0.7, top = Math.min(CAP, l.b + l.s * 0.22);
+      for (let i = Math.max(0, Math.floor((l.x - reach) / COL)); i <= Math.min(cols.length - 1, Math.ceil((l.x + reach) / COL)); i++) {
+        const d = Math.abs(i * COL - l.x) / reach;
+        if (d < 1) cols[i] = Math.max(cols[i], top * (1 - d * d * 0.6));
+      }
+    }
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      for (const c of [cv, pile]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      px.setTransform(DPR, 0, 0, DPR, 0, 0);
+      cols = new Array(Math.ceil(W / COL) + 2).fill(0);
+      for (const l of kept) if (l.x < W + 20) settle(l);   // 換方向或網址列收起時，把地上的葉子重畫
+    }
+    function spawn(y) {
+      const s = rand(18, 30);
+      falling.push({ k: Math.floor(Math.random() * sprites.length), x0: rand(-10, W + 10), y: y ?? -s, s, vy: rand(34, 62), amp: rand(12, 34), fq: rand(0.6, 1.3), ph: rand(0, 6.3),
+        wind: rand(-8, 8), r: rand(0, 6.3), vr: rand(-1.4, 1.4), ff: rand(1.2, 2.6), a: rand(0.85, 1), x: 0 });
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - (prev || now)) / 1000);
+      prev = now; t += dt;
+      if (t >= nextSpawn && falling.length < MAXFALL) { spawn(); nextSpawn = t + rand(0.45, 1.05); }
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(pile, 0, 0, W, H);
+      for (let i = falling.length - 1; i >= 0; i--) {
+        const l = falling[i];
+        l.y += l.vy * dt;
+        l.x0 += l.wind * dt;
+        l.x = l.x0 + Math.sin(t * l.fq + l.ph) * l.amp;
+        l.r += l.vr * dt;
+        const flip = Math.cos(t * l.ff + l.ph);
+        const g = ground(l.x, l.s);
+        if (l.y + l.s * 0.28 >= H - g) {
+          falling.splice(i, 1);
+          if (l.x > -l.s && l.x < W + l.s) {
+            const done = { k: l.k, x: l.x, b: g + l.s * 0.2, s: l.s, r: l.r, a: l.a, f: flip < 0 ? -1 : 1 };
+            settle(done);
+            if (kept.length < MAXKEEP) kept.push(done);
+          }
+          continue;
+        }
+        drawLeaf(ctx, l, Math.abs(flip) < 0.2 ? (flip < 0 ? -0.2 : 0.2) : flip);
+      }
+      requestAnimationFrame(frame);
+    }
+    if (okShape) {
+      resize();
+      window.addEventListener('resize', resize);
+      for (let i = 0; i < 5; i++) spawn(rand(0, H * 0.6));   // 一打開就有幾片在空中
+      requestAnimationFrame(frame);
+    }
+  }
+}
+</script>
 </body>
 </html>
