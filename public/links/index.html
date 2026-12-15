@@ -146,7 +146,7 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
 
 <canvas id="leaves" aria-hidden="true"></canvas>
 <script>
-/* 楓葉從上方飄落，落到畫面底部後留下來，像積雪一樣慢慢堆高（最高約 52px） */
+/* 楓葉從上方飄落；碰到地面（畫面底部）後倒下平躺，一層層鋪在地上，非常慢地變厚（最多約 20px） */
 {
   const cv = document.getElementById('leaves');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -178,35 +178,37 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
     for (let i = 3; i < px0.length; i += 4) if (px0[i] > 60) on++;
     const okShape = on > 80 * 80 * 0.12 && on < 80 * 80 * 0.6;
 
-    const pile = document.createElement('canvas');   // 地上那層，落地的葉子畫在這裡
+    const pile = document.createElement('canvas');   // 地上那層，躺平的葉子畫在這裡
     const px = pile.getContext('2d');
-    const COL = 5, CAP = 52, MAXFALL = 16, MAXKEEP = 600;
+    const COL = 4, CAP = 20, RAISE = 1.1, MAXFALL = 16, MAXKEEP = 900, LAND = 0.45;
     let W = 0, H = 0, cols = [], kept = [], falling = [], t = 0, prev = 0, nextSpawn = 0;
 
     const rand = (a, b) => a + Math.random() * (b - a);
+    const lerp = (a, b, e) => a + (b - a) * e;
 
-    function drawLeaf(c, l, flip) {
+    // sy：上下壓扁的比例（1 = 在空中立著，0.4 左右 = 平躺在地上）；f：左右翻面
+    function drawLeaf(c, x, y, s, r, sy, f, k, a) {
       c.save();
-      c.translate(l.x, l.y);
-      c.rotate(l.r);
-      c.scale(flip, 1);
-      c.globalAlpha = l.a;
-      c.drawImage(sprites[l.k], -l.s / 2, -l.s / 2, l.s, l.s);
+      c.translate(x, y);
+      c.scale(1, sy);
+      c.rotate(r);
+      c.scale(f, 1);
+      c.globalAlpha = a;
+      c.drawImage(sprites[k], -s / 2, -s / 2, s, s);
       c.restore();
     }
-    function ground(x, s) {   // 這個位置的地面（葉堆）高度
-      const a = Math.max(0, Math.floor((x - s / 3) / COL)), b = Math.min(cols.length - 1, Math.ceil((x + s / 3) / COL));
-      let h = 0;
-      for (let i = a; i <= b; i++) h = Math.max(h, cols[i]);
-      return h;
+    function ground(x, s) {   // 這個位置的葉層厚度（取平均，地面比較平順）
+      const a = Math.max(0, Math.floor((x - s / 2) / COL)), b = Math.min(cols.length - 1, Math.ceil((x + s / 2) / COL));
+      let h = 0, n = 0;
+      for (let i = a; i <= b; i++) { h += cols[i]; n++; }
+      return n ? h / n : 0;
     }
-    function settle(l) {      // 葉子落地：畫進地上那層，並把那一帶墊高
-      l.y = H - l.b;
-      drawLeaf(px, l, l.f);
-      const reach = l.s * 0.7, top = Math.min(CAP, l.b + l.s * 0.22);
+    function settle(l) {      // 躺平的葉子畫進地上那層，那一帶只墊高一點點
+      drawLeaf(px, l.x, H - l.b - l.s * l.sy * 0.32, l.s, l.r, l.sy, l.f, l.k, l.a);
+      const reach = l.s * 0.6;
       for (let i = Math.max(0, Math.floor((l.x - reach) / COL)); i <= Math.min(cols.length - 1, Math.ceil((l.x + reach) / COL)); i++) {
         const d = Math.abs(i * COL - l.x) / reach;
-        if (d < 1) cols[i] = Math.max(cols[i], top * (1 - d * d * 0.6));
+        if (d < 1) cols[i] = Math.min(CAP, cols[i] + RAISE * (1 - d * d));
       }
     }
     function resize() {
@@ -219,8 +221,9 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
     }
     function spawn(y) {
       const s = rand(18, 30);
-      falling.push({ k: Math.floor(Math.random() * sprites.length), x0: rand(-10, W + 10), y: y ?? -s, s, vy: rand(34, 62), amp: rand(12, 34), fq: rand(0.6, 1.3), ph: rand(0, 6.3),
-        wind: rand(-8, 8), r: rand(0, 6.3), vr: rand(-1.4, 1.4), ff: rand(1.2, 2.6), a: rand(0.85, 1), x: 0 });
+      falling.push({ k: Math.floor(Math.random() * sprites.length), x0: rand(-10, W + 10), y: y ?? -s, s, vy: rand(34, 62),
+        amp: rand(12, 34), fq: rand(0.6, 1.3), ph: rand(0, 6.3), wind: rand(-8, 8), r: rand(0, 6.3), vr: rand(-1.4, 1.4),
+        ff: rand(1.2, 2.6), a: rand(0.88, 1), x: 0, land: -1 });
     }
     function frame(now) {
       const dt = Math.min(0.05, (now - (prev || now)) / 1000);
@@ -231,22 +234,39 @@ footer p{margin:0;color:var(--muted);font:500 13px/1.5 var(--serif);letter-spaci
       ctx.drawImage(pile, 0, 0, W, H);
       for (let i = falling.length - 1; i >= 0; i--) {
         const l = falling[i];
-        l.y += l.vy * dt;
-        l.x0 += l.wind * dt;
-        l.x = l.x0 + Math.sin(t * l.fq + l.ph) * l.amp;
-        l.r += l.vr * dt;
-        const flip = Math.cos(t * l.ff + l.ph);
-        const g = ground(l.x, l.s);
-        if (l.y + l.s * 0.28 >= H - g) {
-          falling.splice(i, 1);
-          if (l.x > -l.s && l.x < W + l.s) {
-            const done = { k: l.k, x: l.x, b: g + l.s * 0.2, s: l.s, r: l.r, a: l.a, f: flip < 0 ? -1 : 1 };
-            settle(done);
-            if (kept.length < MAXKEEP) kept.push(done);
+        if (l.land < 0) {     // 還在空中
+          l.y += l.vy * dt;
+          l.x0 += l.wind * dt;
+          l.x = l.x0 + Math.sin(t * l.fq + l.ph) * l.amp;
+          l.r += l.vr * dt;
+          l.flip = Math.cos(t * l.ff + l.ph);
+          const g = ground(l.x, l.s);
+          if (l.y + l.s * 0.35 >= H - g) {   // 碰到地面：開始倒下
+            l.land = 0;
+            l.y0 = l.y;
+            l.b = g + rand(-3, 2);            // 躺下的高度（一點點高低差，有的稍微埋進葉堆）
+            l.sy = rand(0.32, 0.46);
+            l.fs = l.flip < 0 ? -1 : 1;
+            l.flip0 = Math.abs(l.flip) < 0.25 ? 0.25 * l.fs : l.flip;
+            l.vx = Math.cos(t * l.fq + l.ph) * l.amp * l.fq * 0.5 + l.wind;   // 落地時還帶一點橫向的力
           }
-          continue;
+          const f = Math.abs(l.flip) < 0.2 ? (l.flip < 0 ? -0.2 : 0.2) : l.flip;
+          if (l.land < 0) { drawLeaf(ctx, l.x, l.y, l.s, l.r, 1, f, l.k, l.a); continue; }
         }
-        drawLeaf(ctx, l, Math.abs(flip) < 0.2 ? (flip < 0 ? -0.2 : 0.2) : flip);
+        // 倒下中：往旁邊滑一點、轉速變慢、慢慢壓扁成平躺
+        l.land += dt;
+        const e = Math.min(1, l.land / LAND), ease = 1 - (1 - e) * (1 - e);
+        l.x += l.vx * dt * (1 - e);
+        l.r += l.vr * dt * (1 - e) * 0.5;
+        const y = lerp(l.y0, H - l.b - l.s * l.sy * 0.32, ease);
+        const sy = lerp(1, l.sy, ease), f = lerp(l.flip0, l.fs, ease);
+        if (e < 1) { drawLeaf(ctx, l.x, y, l.s, l.r, sy, f, l.k, l.a); continue; }
+        falling.splice(i, 1);
+        if (l.x > -l.s && l.x < W + l.s) {
+          const done = { x: l.x, b: l.b, s: l.s, r: l.r, sy: l.sy, f: l.fs, k: l.k, a: l.a * 0.95 };
+          settle(done);
+          if (kept.length < MAXKEEP) kept.push(done);
+        }
       }
       requestAnimationFrame(frame);
     }
