@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import schema from '../data/packing-list-schema.json';
+
+// sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
+export const lastmod = '2026-12-21';
+
+// 夢唯 2026-12-15 決定：行前準備整頁不做（多講多錯），只放行李清單，說明只寫兩句。
+// 不要在這頁加網卡、小費、行李限重、換匯、蝦皮連結。
+// 清單圖是澈（ChatGPT）做的，原檔在 wistien-site-work/packing-list/from-che-2026-12-13/。
+// 換圖時：public/downloads/ 的 PDF、PNG 和 public/images/opt/packing-list-*.webp 要一起換。
+const title = "出國行李清單（可下載、列印）｜阿中與小夢的旅遊官方";
+const description = "出國前可以照這份清單打包，歡迎下載、列印，或轉傳給一起出國的家人朋友。附 A4 PDF 和手機版圖片。清單上的規定以各家旅行社規定為準。";
+const ogTitle = "出國行李清單（可下載、列印）｜阿中與小夢的旅遊官方";
+const ogDescription = "出國前可以照這份清單打包，歡迎下載、列印，或轉傳給一起出國的家人朋友。";
+---
+<Base title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} path="/packing-list/" schema={schema}>
+
+<!-- PAGE HEADER -->
+<section class="page-hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="section-inner">
+    <div class="crumbs" role="navigation" aria-label="目前位置">
+      <a href="/">首頁</a><span aria-hidden="true">›</span><span aria-current="page">出國行李清單</span>
+    </div>
+    <p class="hero-label">Packing List</p>
+    <h1 class="hero-title">出國行李清單</h1>
+    <p class="hero-desc">出國前可以照這份清單打包，<br>歡迎下載、列印，或轉傳給一起出國的家人朋友。</p>
+    <div class="hero-actions">
+      <a href="#download" class="btn-primary">下載清單 ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIST：電腦看橫式 A4，手機和平板看直式兩張；沒顯示的那組不會下載 -->
+<section id="list" class="sec-plain" aria-label="出國行李清單">
+  <div class="section-inner">
+    <div class="pack-a4">
+      <img src="/images/opt/packing-list-a4-1200.webp" srcset="/images/opt/packing-list-a4-1200.webp 1200w, /images/opt/packing-list-a4-2200.webp 2200w" sizes="(max-width: 1200px) 90vw, 1100px" width="3508" height="2480" loading="lazy" decoding="async" alt="出國行李攜帶清單 A4 橫式：證件與旅費、衣物與配件、手機與電子用品、盥洗與保養、常備藥品、旅行小物，每項前面有方框可以打勾">
+    </div>
+    <div class="pack-phone">
+      <img src="/images/opt/packing-list-1-720.webp" srcset="/images/opt/packing-list-1-720.webp 720w, /images/opt/packing-list-1-1080.webp 1080w" sizes="(max-width: 600px) 90vw, 45vw" width="1080" height="1920" loading="lazy" decoding="async" alt="出國行李攜帶清單第 1 張，隨身用品：證件與旅費、手機與電子用品、常備藥品">
+      <img src="/images/opt/packing-list-2-720.webp" srcset="/images/opt/packing-list-2-720.webp 720w, /images/opt/packing-list-2-1080.webp 1080w" sizes="(max-width: 600px) 90vw, 45vw" width="1080" height="1920" loading="lazy" decoding="async" alt="出國行李攜帶清單第 2 張，衣物與日用品：衣物與配件、盥洗與保養、旅行小物">
+    </div>
+    <div class="pack-dl" id="download">
+      <a href="/downloads/packing-list-a4.pdf" download="出國行李清單-A4.pdf" class="btn-primary">下載 A4 PDF（列印用）</a>
+      <a href="/downloads/packing-list-1.png" download="出國行李清單-1.png" class="btn-secondary">下載手機版圖片 1/2</a>
+      <a href="/downloads/packing-list-2.png" download="出國行李清單-2.png" class="btn-secondary">下載手機版圖片 2/2</a>
+    </div>
+    <p class="ins-disclaimer">清單上的規定以各家旅行社規定為準。</p>
+  </div>
+</section>
+</Base>
