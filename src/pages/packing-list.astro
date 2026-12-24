@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import schema from '../data/packing-list-schema.json';
+import NextPages from '../components/NextPages.astro';
 
 // sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
-export const lastmod = '2026-12-21';
+export const lastmod = '2026-12-25';
 
 // 夢唯 2026-12-15 決定：行前準備整頁不做（多講多錯），只放行李清單，說明只寫兩句。
 // 不要在這頁加網卡、小費、行李限重、換匯、蝦皮連結。
@@ -51,4 +52,6 @@ const ogDescription = "出國前可以照這份清單打包，歡迎下載、列
     <p class="ins-disclaimer">清單上的規定以各家旅行社規定為準。</p>
   </div>
 </section>
+
+<NextPages pages={['how-to-book', 'agencies', 'why-us']} />
 </Base>

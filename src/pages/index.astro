@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import schema from '../data/home-schema.json';
+import QuickCards from '../components/QuickCards.astro';
+import { HOME_QUICK } from '../data/site-pages.js';
 
 // sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
-export const lastmod = '2026-12-11';
+export const lastmod = '2026-12-25';
 
 const title = "阿中與小夢的旅遊官方｜海外團體旅遊報名・行程比較・自助旅遊資源";
 const description = "阿中與小夢的旅遊官方｜海外團體旅遊報名、行程比較、自助旅遊資源與出國網路 eSIM。透過 LINE 官方帳號，讓旅行輕鬆成為一件美好的事。";
@@ -120,6 +122,15 @@ const ogImageAlt = "阿中與小夢的旅遊官方：海外團體旅遊報名、
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS：快速入口，清單在 data/site-pages.js -->
+<section id="quick" class="sec-plain quick-sec" aria-labelledby="quickTitle">
+  <div class="section-inner">
+    <p class="section-label">Quick Links</p>
+    <h2 class="quick-title" id="quickTitle">想先看哪一個？</h2>
+    <QuickCards items={HOME_QUICK} />
   </div>
 </section>
 

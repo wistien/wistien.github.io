@@ -19,6 +19,7 @@
 
 1. 新頁面放在 `src/pages/`，開頭寫 `export const lastmod = 'YYYY-MM-DD';`。**主要文字、結構化資料或連結有修改，就把那一頁的 `lastmod` 改成當天**；只改樣式或排版不用改。Google 只在 lastmod 一直準確時才會採用。`/sitemap.xml` 由 `src/pages/sitemap.xml.js` 自動產生，會列出所有頁面（404 除外），不用手動維護。
 2. 導覽列入口加在 `src/components/SiteNav.astro`，行動選單與電腦版導覽列各一行。首頁上的連結是 `#services`，子頁會自動變成 `/#services`。
+   - 首頁「快速入口」、頁尾連結、內頁底部「接著看」共用 `src/data/site-pages.js` 這份清單；新頁面在那裡加一筆，並在頁面最後放 `<NextPages pages={[...]} />`。
    - 結構化資料：全站共用的 Organization、WebSite 在 `src/data/site-schema.json`，`Base.astro` 會自動加到每一頁。頁面自己的節點（FAQPage、WebPage、麵包屑等）放在 `src/data/<頁名>-schema.json`，用 `<Base schema={schema}>` 傳進去，跟全站節點合成同一份 `@graph`。FAQ 的文字要跟頁面上的一致。
    - 404 頁是 `src/pages/404.astro`，建置成根目錄的 `404.html`（`<Base noindex>`：加 noindex、不輸出 canonical）。Cloudflare Pages 要靠這個檔才會對不存在的網址回 404；搬過去後用 `curl -I https://wistien.com/no-such-page` 確認。
 3. 重跑字體子集：

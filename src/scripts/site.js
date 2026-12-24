@@ -211,6 +211,9 @@
       const nameEl = a.querySelector('.plat-name');
       a.addEventListener('click', () => gtag('event', 'platform_click', { platform: nameEl ? nameEl.textContent.trim() : 'unknown' }));
     });
+    document.querySelectorAll('a.quick-card').forEach(a => {
+      a.addEventListener('click', () => gtag('event', 'quick_click', { target: a.getAttribute('href'), area: a.closest('section').id }));
+    });
     document.querySelectorAll('a.ins-card').forEach(a => {
       const nameEl = a.querySelector('.ins-name');
       a.addEventListener('click', () => gtag('event', 'agency_click', { agency: nameEl ? nameEl.textContent.trim() : 'unknown' }));

@@ -26,6 +26,7 @@
       "@type": "WebSite",
       "@id": "https://wistien.com/#website",
       "name": "阿中與小夢的旅遊官方",
+      "alternateName": "阿中與小夢",
       "url": "https://wistien.com/",
       "inLanguage": "zh-Hant-TW",
       "publisher": { "@id": "https://wistien.com/#org" }

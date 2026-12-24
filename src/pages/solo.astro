@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import schema from '../data/solo-schema.json';
+import NextPages from '../components/NextPages.astro';
 
 // sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
-export const lastmod = '2026-12-13';
+export const lastmod = '2026-12-25';
 
 // 文案來源：LINE 提問地圖（一個人要加多少、能不能配室友 85 次；房間怎麼分、三人房 28 次）、首頁既有 FAQ；
 // 夢唯 2026-12-11 確認：
@@ -146,4 +147,6 @@ const ogDescription = "會不會幫忙配室友？配不到要加多少？什麼
     </div>
   </div>
 </section>
+
+<NextPages pages={['how-to-book', 'agencies', 'packing-list']} />
 </Base>

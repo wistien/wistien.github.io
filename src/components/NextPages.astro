@@ -1,0 +1,15 @@
+---
+// 內頁底部的「接著看」：放在每一頁最後，連到 2–3 個相關頁面。
+// 用法：<NextPages pages={['why-us', 'solo']} />，名稱對應 data/site-pages.js
+import QuickCards from './QuickCards.astro';
+import { PAGES } from '../data/site-pages.js';
+const { pages } = Astro.props;
+---
+<!-- NEXT PAGES -->
+<section id="next" class="sec-tint quick-sec" aria-labelledby="nextTitle">
+  <div class="section-inner">
+    <p class="section-label">Read Next</p>
+    <h2 class="quick-title" id="nextTitle">接著看</h2>
+    <QuickCards items={pages.map((k) => PAGES[k])} />
+  </div>
+</section>

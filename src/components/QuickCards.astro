@@ -1,0 +1,15 @@
+---
+// 入口卡片：首頁「快速入口」和內頁「接著看」共用。items 來自 data/site-pages.js
+const { items } = Astro.props;
+---
+<div class="quick-grid">
+  {items.map((p) => (
+    <a class="quick-card" href={p.href}>
+      <span class="quick-icon" aria-hidden="true">{p.icon}</span>
+      <span class="quick-body">
+        <span class="quick-name">{p.name.map((s) => <span class="nb">{s}</span>)}</span>
+        <span class="quick-sub">{p.sub}</span>
+      </span>
+    </a>
+  ))}
+</div>
