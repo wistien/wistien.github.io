@@ -9,7 +9,17 @@ export const lastmod = '2026-12-25';
 // 夢唯 2026-12-15 決定：行前準備整頁不做（多講多錯），只放行李清單，說明只寫兩句。
 // 不要在這頁加網卡、小費、行李限重、換匯、蝦皮連結。
 // 清單圖是澈（ChatGPT）做的，原檔在 wistien-site-work/packing-list/from-che-2026-12-13/。
-// 換圖時：public/downloads/ 的 PDF、PNG 和 public/images/opt/packing-list-*.webp 要一起換。
+// 換圖時：public/downloads/ 的 PDF、PNG 和 public/images/opt/packing-list-*.webp 要一起換，下面的 GROUPS 也要改成一樣。
+// GROUPS：圖片裡的 46 項，一項都不多、不少，給 Google 和需要放大字的人看（夢唯 2026-12-25 同意做預覽）。
+// [重點, 說明]＝圖片上紅字的三項
+const GROUPS = [
+  { icon: '📄', name: '證件與旅費', items: ['護照（效期 6 個月以上）', '身分證、護照影本', '簽證／電子入境許可（依目的地準備）', '行前說明會資料、行程表', '領隊與緊急聯絡電話', '信用卡、外幣', '少量台幣、原子筆'] },
+  { icon: '👕', name: '衣物與配件', items: ['上衣', '長褲／裙子', '內衣褲', '襪子', '睡衣', '外套', '好走的鞋、拖鞋', '帽子、太陽眼鏡', '冬季加帶發熱衣、手套、圍巾'] },
+  { icon: '📱', name: '手機與電子用品', items: ['手機、充電器與充電線', '萬國轉接頭', '網卡／eSIM', '耳機', '相機、記憶卡', '手錶充電線', ['行動電源', '只能隨身，不能托運；每人最多 2 個；飛機上不能使用、不能充電。']] },
+  { icon: '🧴', name: '盥洗與保養', items: ['牙刷、牙膏、牙線', '洗髮精、沐浴乳', '洗面乳、保養品', '防曬乳、卸妝用品', '梳子、刮鬍用品', '生理用品', '隱形眼鏡、保養液', '備用眼鏡', ['液體', '隨身液體每瓶 100 毫升以下，全部裝進 1 公升以內的透明夾鏈袋。'], ['剪刀、指甲剪、刀具', '放托運行李。']] },
+  { icon: '💊', name: '常備藥品', items: ['個人常用藥、慢性病用藥', '處方箋影本', '感冒藥', '腸胃藥', '暈車藥', '止痛藥', 'OK 繃、紗布', '口罩、體溫計'] },
+  { icon: '🎒', name: '旅行小物', items: ['折疊傘、水壺', '衛生紙、濕紙巾', '夾鏈袋、衣物收納袋', '購物袋、行李吊牌', '其他'] },
+];
 const title = "出國行李清單（可下載、列印）｜阿中與小夢的旅遊官方";
 const description = "出國前可以照這份清單打包，歡迎下載、列印，或轉傳給一起出國的家人朋友。附 A4 PDF 和手機版圖片。清單上的規定以各家旅行社規定為準。";
 const ogTitle = "出國行李清單（可下載、列印）｜阿中與小夢的旅遊官方";
@@ -48,6 +58,29 @@ const ogDescription = "出國前可以照這份清單打包，歡迎下載、列
       <a href="/downloads/packing-list-a4.pdf" download="出國行李清單-A4.pdf" class="btn-primary">下載 A4 PDF（列印用）</a>
       <a href="/downloads/packing-list-1.png" download="出國行李清單-1.png" class="btn-secondary">下載手機版圖片 1/2</a>
       <a href="/downloads/packing-list-2.png" download="出國行李清單-2.png" class="btn-secondary">下載手機版圖片 2/2</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEXT：和圖片一樣的 46 項 -->
+<section id="list-text" class="sec-tint">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Checklist</p>
+      <h2 class="section-title">行李清單文字版</h2>
+      <p class="section-subtitle">內容和上面的圖片一樣，字太小可以看這裡。</p>
+    </div>
+    <div class="pack-text">
+      {GROUPS.map((g) => (
+        <div class="insurance-info">
+          <h3 class="info-title">{g.icon} {g.name}</h3>
+          <ul class="info-list">
+            {g.items.map((it) => Array.isArray(it)
+              ? <li><span><strong>{it[0]}</strong>：{it[1]}</span></li>
+              : <li><span>{it}</span></li>)}
+          </ul>
+        </div>
+      ))}
     </div>
     <p class="ins-disclaimer">清單上的規定以各家旅行社規定為準。</p>
   </div>
