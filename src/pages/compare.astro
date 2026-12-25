@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import schema from '../data/compare-schema.json';
+import NextPages from '../components/NextPages.astro';
+
+// sitemap.xml 會讀這個日期；主要文字、結構化資料或連結有修改時改成當天（只改樣式不用改）
+export const lastmod = '2026-12-25';
+
+// 文案來源：夢唯平常在 LINE 幫客人比團時說的話（已改寫、去識別化）、LINE 提問地圖。
+// 夢唯 2026-12-25 確認：用這 8 點；「轉機的團通常比較便宜」可以寫；「哪家比較好」回答比團、不比招牌。
+// 這頁不寫旅行社名稱、團名、價格、優惠原因。
+const title = "旅行社比較：兩個跟團行程差在哪，先看這 8 點｜阿中與小夢的旅遊官方";
+const description = "兩個團名差不多，團費卻不一樣？比航班、實際玩幾天、住宿、餐食、景點、車程、購物站和自費、團費包含什麼，照這 8 點對一次行程表，就看得出差在哪。";
+const ogTitle = title;
+const ogDescription = "兩個團名差不多，團費卻不一樣？照這 8 點對一次行程表，就看得出差在哪。";
+
+const POINTS = [
+  ['航班', '直飛還是轉機？去程幾點飛、回程幾點到？轉機的團通常比較便宜，但花在路上的時間比較長。'],
+  ['實際玩幾天', '天數包含來回搭飛機的時間。同樣寫 10 天，扣掉飛行，能玩的天數可能不一樣。'],
+  ['住宿', '看飯店等級、位置在市區還是郊區，還有是不是每天換飯店。寫「升等五星」的話，看清楚是幾晚。'],
+  ['餐食', '數一下有幾餐自理。喜歡自己找東西吃，自理多反而自由；帶長輩或想省事，就選餐食安排比較完整的團。'],
+  ['景點怎麼玩', '同一個景點，有的團入內參觀，有的只在外面拍照。看行程表寫的是「入內」「下車參觀」還是「行經」。'],
+  ['車程', '每天拉車多久、有沒有走回頭路。國家排得越多，通常越趕。'],
+  ['購物站和自費', '購物站有幾站、自費項目有哪些。不參加自費的話，那段時間怎麼安排，也要先問。'],
+  ['團費包含什麼', '小費、簽證、稅金、網卡，有的團包含，有的要另外付。加起來再比，才公平。'],
+];
+const CHOICES = [
+  ['帶長輩', '先看車程、每天換不換飯店、餐食完不完整。'],
+  ['第一次去，想多看幾個地方', '先看景點有沒有入內、國家排得趕不趕。'],
+  ['喜歡自己逛', '先看自由活動時間，自理餐多一點也沒關係。'],
+  ['假已經請好了', '先看哪一團已經成團、還有沒有名額。'],
+];
+const ROWS = [
+  '直飛或轉機、起飛時間', '扣掉飛行，實際玩幾天', '飯店等級、市區或郊區', '幾餐自理',
+  '最想去的景點有沒有入內', '最長一天拉車多久', '購物站幾站、自費有哪些', '小費、簽證、稅金含不含',
+];
+// 常見問題直接讀結構化資料，畫面和 Google 看到的文字一定相同
+const FAQ = schema['@graph'].find((n) => n['@type'] === 'FAQPage').mainEntity;
+---
+<Base title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} path="/compare/" schema={schema}>
+
+<!-- PAGE HEADER -->
+<section class="page-hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="section-inner">
+    <div class="crumbs" role="navigation" aria-label="目前位置">
+      <a href="/">首頁</a><span aria-hidden="true">›</span><span aria-current="page">比較兩個團</span>
+    </div>
+    <p class="hero-label">Compare Tours</p>
+    <h1 class="hero-title"><span class="nb">旅行社比較：</span><span class="nb">兩個團差在哪，</span><span class="nb"><em>先看這 8 點</em></span></h1>
+    <p class="hero-desc">兩個團名看起來差不多，團費卻不一樣，通常差在這 8 點：航班、實際玩幾天、住宿、餐食、景點怎麼玩、車程、購物站和自費、團費包含什麼。拿兩份行程表，照順序對一次就看得出來。</p>
+    <div class="hero-actions">
+      <a href="#compare-points" class="btn-primary">看 8 點怎麼比 ↓</a>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 把兩團傳給我們比</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 POINTS -->
+<section id="compare-points" class="sec-plain">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">比</span><span class="stamp-sub">COMPARE</span></div>
+    <div class="reveal">
+      <p class="section-label">Eight Points</p>
+      <h2 class="section-title">要比的 8 點</h2>
+      <p class="section-subtitle">實際內容以各家旅行社的行程表與規定為準。</p>
+    </div>
+    <div class="process-layout">
+      <div class="process-steps">
+        {POINTS.map(([name, text], i) => (
+          <div class="process-step">
+            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="step-title">{name}</h3>
+              <p class="step-desc">{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="process-box reveal d1">
+        <h3 class="process-box-title">🧭 比完還是選不出來？</h3>
+        <p class="process-box-sub">看您最在意哪一件事</p>
+        <ul class="info-list">
+          {CHOICES.map(([who, text]) => <li><span><strong>{who}</strong>：{text}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section id="compare-table" class="sec-tint">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Side By Side</p>
+      <h2 class="section-title">兩團比較表</h2>
+      <p class="section-subtitle">可以截圖下來，照著兩份行程表填。</p>
+    </div>
+    <table class="cmp-table reveal">
+      <thead>
+        <tr><th scope="col">要比的</th><th scope="col">A 團</th><th scope="col">B 團</th></tr>
+      </thead>
+      <tbody>
+        {ROWS.map((r) => <tr><th scope="row">{r}</th><td></td><td></td></tr>)}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="compare-faq" class="sec-plain">
+  <div class="section-inner">
+    <div class="stamp" aria-hidden="true"><span class="stamp-char">問</span><span class="stamp-sub">FAQ</span></div>
+    <div class="reveal">
+      <p class="section-label">Frequently Asked</p>
+      <h2 class="section-title">常見問題</h2>
+      <p class="section-subtitle">比較行程時，客人最常問的幾件事。</p>
+    </div>
+    <div class="faq-list reveal">
+      {FAQ.map((f) => (
+        <details class="faq-item">
+          <summary><span class="faq-q">{f.name}</span></summary>
+          <p class="faq-a">{f.acceptedAnswer.text}</p>
+        </details>
+      ))}
+    </div>
+    <div class="mini-cta reveal">
+      <p>手上有兩團難以決定？把行程傳給我們，幫您整理差別，再決定。</p>
+      <a href="https://lin.ee/59m3bLP" target="_blank" rel="noopener" class="btn-line">💬 加 LINE，傳兩團給我們比</a>
+    </div>
+  </div>
+</section>
+
+<NextPages pages={['agencies', 'how-to-book', 'why-us']} />
+</Base>

@@ -7,6 +7,7 @@ export const PAGES = {
   'how-to-book':  { href: '/how-to-book/',  icon: '📝', name: ['報名要', '準備什麼'],     sub: '報名流程與資料',        footer: '報名流程與資料' },
   'solo':         { href: '/solo/',         icon: '🏨', name: ['一個人', '跟團'],         sub: '配房與單人房差',        footer: '一個人跟團' },
   'packing-list': { href: '/packing-list/', icon: '🧳', name: ['出國', '行李清單'],       sub: '可以下載、列印',        footer: '出國行李清單' },
+  'compare':      { href: '/compare/',      icon: '⚖️', name: ['兩個團', '差在哪'],       sub: '照 8 點比一比',         footer: '比較兩個團' },
 };
 
 // 首頁快速入口的順序；最後一格是首頁自己的「合作平台」區塊
@@ -16,4 +17,4 @@ export const HOME_QUICK = [
 ];
 
 // 頁尾列出的頁面（隱私權政策另外放在下面一行）
-export const FOOTER_PAGES = ['why-us', 'agencies', 'how-to-book', 'solo', 'packing-list'].map((k) => PAGES[k]);
+export const FOOTER_PAGES = ['why-us', 'agencies', 'how-to-book', 'solo', 'packing-list', 'compare'].map((k) => PAGES[k]);
